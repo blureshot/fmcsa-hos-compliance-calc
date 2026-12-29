@@ -51,6 +51,22 @@ Next mandatory stop in: 2h 00m (break)
 
 Exit codes: 0 ok, 1 invalid input, 3 the entered hours already break a rule.
 
+## Homebrew
+
+```sh
+brew install blureshot/tap/fmcsa-hos-compliance-calc
+hos-calc --help
+```
+
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/fmcsa-hos-compliance-calc --drive 6 --window 8.5 --since-break 6 --days 8,9,7,10,8,9,7
+docker run --rm ghcr.io/blureshot/fmcsa-hos-compliance-calc --drive 2 --window 3 --off 36
+```
+
 ## Library
 
 ```js

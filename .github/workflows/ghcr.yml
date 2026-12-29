@@ -1,0 +1,37 @@
+name: ghcr
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+env:
+  IMAGE: ghcr.io/blureshot/fmcsa-hos-compliance-calc
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -t "$IMAGE:test" .
+      - name: Smoke test
+        run: |
+          set -e
+          docker run --rm "$IMAGE:test" --help
+          docker run --rm "$IMAGE:test" --drive 6 --window 8.5 --since-break 6 --days 8,9,7,10,8,9,7
+          docker run --rm "$IMAGE:test" --drive 2 --window 3 --cycle 60/7 --days 9,9,9,9,9,9 --json
+          docker run --rm --entrypoint id "$IMAGE:test"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          for tag in latest "$version" "sha-${GITHUB_SHA::7}"; do
+            docker tag "$IMAGE:test" "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
