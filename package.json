@@ -1,0 +1,11 @@
+{
+  "name": "fmcsa-hos-compliance-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FMCSA Hours of Service calculator for property-carrying drivers: 11-hour driving limit, 14-hour window, 30-minute break after 8 hours, 60/7 and 70/8 limits, 34-hour restart and adverse conditions. Browser page and Node CLI, no dependencies.",
+  "license": "MIT",
+  "bin": { "hos-calc": "bin/hos-calc.js" },
+  "main": "src/hos.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "start": "node bin/hos-calc.js --drive 6 --window 8.5 --since-break 6 --days 8,9,7,10,8,9,7" }
+}

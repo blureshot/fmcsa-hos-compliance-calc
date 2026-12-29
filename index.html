@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FMCSA Hours of Service calculator: 11, 14, 30-minute break, 60/70 hours</title>
+<meta name="description" content="Check remaining driving time under FMCSA Hours of Service for property-carrying drivers: 11-hour driving limit, 14-hour window, 30-minute break after 8 hours, 60/7 and 70/8 limits and the 34-hour restart. Runs in your browser.">
+<link rel="canonical" href="https://blureshot.github.io/fmcsa-hos-compliance-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b6bcb'/%3E%3Ccircle cx='8' cy='8' r='5' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 5v3l2 1' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>FMCSA Hours of Service calculator (property-carrying)</h1>
+  <p class="lead">How much can a truck driver still drive today? Enter the hours from the log: the page applies the 11-hour driving limit, the 14-hour window, the 30-minute break after 8 hours of driving, the 60-hour/7-day or 70-hour/8-day limit and the 34-hour restart from 49 CFR 395.3. Nothing leaves your browser.</p>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>Since the last 10 hours off duty</h2>
+    <div class="row">
+      <label>Hours driven<input id="drive" type="number" min="0" step="0.25" value="6"></label>
+      <label>Hours since coming on duty<input id="win" type="number" min="0" step="0.25" value="8.5"></label>
+    </div>
+    <div class="row">
+      <label>Driven since last 30-min break<input id="since" type="number" min="0" step="0.25" value="6"></label>
+      <label>On-duty hours today<input id="today" type="number" min="0" step="0.25" value="8.5"></label>
+    </div>
+    <label class="check"><input id="adv" type="checkbox"> Adverse driving conditions (+2 hours to 11 and 14)</label>
+  </section>
+  <section class="card">
+    <h2>60/70-hour limit</h2>
+    <label>Cycle<select id="cycle"><option value="70/8">70 hours in 8 days</option><option value="60/7">60 hours in 7 days</option></select></label>
+    <label>On-duty hours of previous days, oldest first<input id="days" type="text" value="8, 9, 7, 10, 8, 9, 7"></label>
+    <label>Current consecutive off-duty hours (34 or more = restart)<input id="off" type="number" min="0" step="0.5" value="0"></label>
+  </section>
+  <section class="card wide" id="out">
+    <h2>Result</h2>
+    <p class="big" id="can">-</p>
+    <dl class="kv">
+      <dt>Driving left</dt><dd id="o-drive">-</dd>
+      <dt>14-hour window left</dt><dd id="o-win">-</dd>
+      <dt>30-minute break due in</dt><dd id="o-break">-</dd>
+      <dt>Cycle used / left</dt><dd id="o-cycle">-</dd>
+      <dt>Back in the cycle tomorrow</dt><dd id="o-gain">-</dd>
+      <dt>Next mandatory stop in</dt><dd id="o-next">-</dd>
+    </dl>
+    <p class="msg" id="msg"></p>
+  </section>
+  <section class="card wide">
+    <h2>Rules applied (49 CFR 395.3, property-carrying)</h2>
+    <table>
+      <tr><th>Rule</th><th>Limit</th></tr>
+      <tr><td>Driving limit</td><td>11 hours of driving after 10 consecutive hours off duty</td></tr>
+      <tr><td>14-hour window</td><td>No driving after the 14th hour since coming on duty, following 10 hours off. Off-duty time does not stop the clock.</td></tr>
+      <tr><td>30-minute break</td><td>Required after 8 cumulative hours of driving without a 30-minute interruption (off duty, sleeper berth or on duty not driving)</td></tr>
+      <tr><td>60/70-hour limit</td><td>No driving after 60 hours on duty in 7 days or 70 hours in 8 days</td></tr>
+      <tr><td>34-hour restart</td><td>34 or more consecutive hours off duty start a new 7 or 8-day period</td></tr>
+      <tr><td>Adverse driving conditions</td><td>Driving and window extended by up to 2 hours</td></tr>
+    </table>
+    <p class="msg">Not covered: sleeper berth split periods, the short-haul exception and passenger-carrying rules. This is a planning aid, the ELD record is what counts at a roadside inspection.</p>
+  </section>
+</main>
+<footer>
+  <p>MIT licensed, source on <a href="https://github.com/blureshot/fmcsa-hos-compliance-calc">GitHub</a>. Checking a carrier before you book a load? <a href="https://usdotradar.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=fmcsa-hos-compliance-calc" rel="noopener">USDOTRadar</a> shows the public FMCSA record by USDOT number.</p>
+</footer>
+<script src="src/hos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
